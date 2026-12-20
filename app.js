@@ -135,7 +135,6 @@ function syncTheme() { const dark = document.documentElement.dataset.theme === "
 
 function wire() {
   $("#q").addEventListener("input", (e) => set({ q: e.target.value }));
-  $("#q").addEventListener("input", () => { const el = $("#q"); el.focus(); });
   for (const [id, k] of [["#f-client", "client"], ["#f-owner", "owner"], ["#f-priority", "priority"], ["#f-sort", "sort"]]) $(id).addEventListener("change", (e) => set({ [k]: e.target.value }));
   $("#clear").addEventListener("click", clearFilters);
   document.addEventListener("click", (e) => {
