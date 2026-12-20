@@ -19,4 +19,4 @@ The screen answers each with a number at the top (tap to filter) and a group of 
 A `blocked_reason` / `waiting_since` field: "blocked" is the loudest state on the screen but says nothing about *why*.
 
 ## AI use
-Used Claude to analyse the data, draft the grouping rules and write the first version of the code. I made the design decisions above, then reviewed the logic and checked the three states and both themes myself before submitting.
+Used Claude (Anthropic) as a coding assistant to analyse the data, draft the grouping rules and write the first version of the code. The 3 questions and the design decisions are mine, and I reviewed and tested the result myself (phone width, both themes, all three states).

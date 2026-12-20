@@ -1,58 +1,73 @@
-# Frontend assignment: "What do I do first?"
+# All work: "What do I do first?"
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesign of the **All work** screen of a production studio's work tracker (50 jobs, 5 clients). The original gave every job the same visual weight, so late and blocked work was easy to miss. This version is built so a person opening it at 10 am can see what needs attention first.
+
+- **Live link:** _add your Vercel / Netlify / GitHub Pages URL here_
+- **Design note (questions, what I moved/grouped/cut and why):** see [NOTES.md](NOTES.md)
 
 ![The starting screen](docs/starting-screen.png)
+_The starting screen (before the redesign)._
 
-All names, clients and brands in this repo are made up.
+## The 3 questions this screen answers
 
-## Your task
+1. **What is late or blocked right now?**
+2. **What is due in the next 3 days?**
+3. **What is sitting with the client?**
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+Each one has a count at the top (click to filter) and its own group below, ordered by urgency.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## What it does
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+- **Triage groups:** Late or blocked, Due in 3 days, Waiting on client, Later, Done. *Later* and *Done* start collapsed.
+- **Due date first and relative** ("4d late", "Today", "in 2d") with the real date underneath. Late rows have a red edge, a tint and the word "late", so colour is never the only signal.
+- **Filters that work on the real data:** search, client, owner, priority, plus the quick-focus counts. Filters are kept in the URL, so a view can be shared.
+- **Group by** Triage, Client or Flat, and **sort** by due date or priority.
+- **Light and dark themes** (follows the system setting, with a manual toggle).
+- **Laptop and phone layouts.** On a phone the sidebar becomes a drawer and each row becomes a compact card.
+- **Three states**, switchable with the "Preview data" control at the bottom of the page (or `?data=empty` / `?data=x5` in the URL):
+  - Normal: the 50 jobs from `data/`
+  - Empty: no data
+  - Overloaded: 5x the data (250 jobs); each group shows 20 rows and a "Show N more" button
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
-
-**Time:** about 5 hours in total. Take up to 5 days.
-
-**AI tools are allowed.** Add a short note on how you used them.
+No information from the original table was removed. ID, client, brand, type, status, priority, owners and due date are all still shown on every row.
 
 ## Run it
 
-No install needed. From this folder:
+No install or build step. From this folder:
 
 ```bash
 python3 -m http.server 8000
 # or: npx serve .
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Then open http://localhost:8000. (Opening `index.html` directly will not load the data, because browsers block `fetch` from `file://`.)
 
-## The data
+## Deploy
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+It is a static site: deploy the repo root as it is. On GitHub Pages use Settings → Pages → `main` / root. On Vercel or Netlify import the repo with no build command and no output directory.
 
-You may add fields if your design needs them; say which and why.
+## Data
 
-## How to submit
+Read from `data/work-items.json` and `data/people-and-clients.json`. **No fields were added.** "Days late", "due soon" and the groups are derived at render time from `due`, `status` and the file's `today` value (2026-11-20 is treated as the current date).
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+## Files
 
-## What we look at
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page structure, sidebar, filters |
+| `app.js` | Loads the data, derives groups, renders, filters, themes, states |
+| `styles.css` | Layout, light/dark tokens, phone layout |
+| `NOTES.md` | Design note |
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+## How I used AI tools
+
+I used Claude (Anthropic) as a coding assistant. It helped me:
+
+- analyse the data (how many jobs are late, blocked or due soon) to decide on the grouping,
+- draft the grouping rules and write a first version of the HTML, CSS and JavaScript.
+
+I made the decisions about the 3 questions, what to group, hide or keep, and what the page should look like, and I reviewed and tested the result myself in the browser (phone width, both themes, all three states).
+
+## Possible next step
+
+Add a `blocked_reason` field to the data. "Blocked" is the loudest state on the screen but does not yet say why.
