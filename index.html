@@ -3,54 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>All work · Workspace</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
+  <header class="topbar">
+    <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <span class="brand">Workspace</span>
+    <button class="icon-btn theme" data-theme-toggle>Theme</button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar">
     <div class="brand">Workspace</div>
     <nav>
       <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
+      <button class="nav-link" data-client="">All work</button>
       <a class="nav-link" href="#">Shoots</a>
       <a class="nav-link" href="#">Post</a>
       <a class="nav-link" href="#">Deliveries</a>
-
       <p class="nav-label">Clients</p>
       <div id="client-links"></div>
-
       <p class="nav-label">Internal</p>
       <a class="nav-link" href="#">Admin</a>
       <a class="nav-link" href="#">Hiring</a>
     </nav>
+    <button class="theme-btn" data-theme-toggle>Theme</button>
   </aside>
 
   <main class="main">
     <header class="page-head">
       <p class="eyebrow">Production</p>
       <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+      <p class="subtitle" id="subtitle" aria-live="polite"></p>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div class="chips" id="chips" role="group" aria-label="Quick focus"></div>
+
+    <div class="toolbar" id="toolbar">
+      <input type="search" id="q" placeholder="Search title, ID, brand…" aria-label="Search work">
+      <select id="f-client" aria-label="Client"></select>
+      <select id="f-owner" aria-label="Owner"></select>
+      <select id="f-priority" aria-label="Priority">
+        <option value="">Any priority</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option>
+      </select>
+      <div class="seg" role="group" aria-label="Group by">
+        <button data-group="triage">Triage</button><button data-group="client">Client</button><button data-group="flat">Flat</button>
+      </div>
+      <select id="f-sort" aria-label="Sort by">
+        <option value="due">Sort: due date</option><option value="priority">Sort: priority</option>
+      </select>
+      <button class="link-btn" id="clear">Clear filters</button>
+    </div>
+
+    <div id="groups"></div>
+
+    <footer class="demo">
+      <span>Preview data:</span>
+      <div class="seg" role="group" aria-label="Data state">
+        <button data-data="normal">Normal</button><button data-data="empty">Empty</button><button data-data="x5">5× data</button>
+      </div>
+    </footer>
   </main>
 
   <script type="module" src="app.js"></script>
