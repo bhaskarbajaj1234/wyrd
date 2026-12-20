@@ -2,11 +2,8 @@
 
 A redesign of the **All work** screen of a production studio's work tracker (50 jobs, 5 clients). The original gave every job the same visual weight, so late and blocked work was easy to miss. This version is built so a person opening it at 10 am can see what needs attention first.
 
-- **Live link:** _add your Vercel / Netlify / GitHub Pages URL here_
+- **Live link:** (https://wyrd-phi.vercel.app/)
 - **Design note (questions, what I moved/grouped/cut and why):** see [NOTES.md](NOTES.md)
-
-![The starting screen](docs/starting-screen.png)
-_The starting screen (before the redesign)._
 
 ## The 3 questions this screen answers
 
